@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>hm fashion style | Ramadan</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial;
+            background: linear-gradient(135deg, #0f5b46, #0b3b2e);
+            color: white;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        .card {
+            background: white;
+            color: black;
+            padding: 35px;
+            border-radius: 20px;
+            text-align: center;
+            width: 90%;
+            max-width: 500px;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.3);
+        }
+
+        h1 {
+            margin-top: 0;
+        }
+
+        .coupon {
+            font-size: 26px;
+            font-weight: bold;
+            color: #ff2e63;
+            margin: 15px 0;
+        }
+
+        button {
+            padding: 14px 22px;
+            border: none;
+            border-radius: 30px;
+            font-size: 18px;
+            cursor: pointer;
+            margin: 8px;
+        }
+
+        .whatsapp {
+            background: #25D366;
+            color: white;
+        }
+
+        .copy {
+            background: #eee;
+        }
+
+        .timer {
+            font-size: 22px;
+            margin-top: 15px;
+            color: #0b3b2e;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="card">
+
+        <h1>🌙 Ramadan Offer</h1>
+
+        <h2>hm fashion style</h2>
+
+        <p>
+            خصم خاص لفترة محدودة 🔥
+            انسخي الكود واطلبي الآن
+        </p>
+
+        <div class="coupon" id="coupon">
+            RAMADAN15
+        </div>
+
+        <button class="copy" onclick="copyCode()">
+            📋 نسخ الكود
+        </button>
+
+        <br>
+
+        <a href="https://wa.me/972544292732?text=مرحبا%20hm%20fashion%20style%20🌙%20بدي%20أطلب%20مع%20كود%20RAMADAN15"
+            target="_blank">
+
+            <button class="whatsapp">
+                💬 اطلبي الآن على واتساب
+            </button>
+
+        </a>
+
+        <div class="timer" id="timer"></div>
+
+    </div>
+
+    <script>
+
+        // نسخ الكود
+        function copyCode() {
+            navigator.clipboard.writeText("RAMADAN15");
+            alert("تم نسخ الكود 😍");
+        }
+
+        // عداد 24 ساعة
+        let end = new Date().getTime() + (24 * 60 * 60 * 1000);
+
+        let x = setInterval(function () {
+
+            let now = new Date().getTime();
+            let diff = end - now;
+
+            let hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            let minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+            let seconds = Math.floor((diff % (1000 * 60)) / 1000);
+
+            document.getElementById("timer").innerHTML =
+                "⏰ العرض ينتهي خلال: "
+                + hours + "h "
+                + minutes + "m "
+                + seconds + "s ";
+
+        }, 1000);
+
+    </script>
+
+</body>
+
+</html>
